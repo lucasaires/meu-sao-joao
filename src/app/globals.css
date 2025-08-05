@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Cores de festa junina */
+  --background: #FDF9F3; /* Fundo amarelo claro */
+  --foreground: #733612; /* Marrom avermelhado para texto */
+  --accent-red: #e63946; /* Vermelho para detalhes */
+  --accent-orange: #f77f00; /* Laranja forte */
+  --accent-yellow: #fcbf49; /* Amarelo bandeirinha */
+  --accent-green: #2a9d8f; /* Verde bandeirinha */
+  
+  /* Variáveis adicionais de festa junina */
+  --bandeirinha-pattern: url("data:image/svg+xml,%3Csvg width='100' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,0 L20,20 L40,0 L60,20 L80,0 L100,20' stroke='%23e63946' stroke-width='2' fill='none' /%3E%3C/svg%3E");
 }
 
 @theme inline {
@@ -14,13 +22,56 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --foreground: #733612; /* Marrom avermelhado para texto */
+    --accent-red: #e63946; /* Vermelho para detalhes */
+    --accent-orange: #f77f00; /* Laranja forte */
+    --accent-yellow: #fcbf49; /* Amarelo bandeirinha */
+    --accent-green: #2a9d8f; /* Verde bandeirinha */
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Nunito', 'Poppins', Arial, Helvetica, sans-serif;
+  position: relative;
+}
+
+
+/* Estilização para elementos de festa */
+.festa-title {
+  text-shadow: 2px 2px 0 var(--accent-orange);
+  letter-spacing: 0.05em;
+}
+
+.bandeirinha-border {
+  position: relative;
+}
+
+.bandeirinha-border::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background-image: var(--bandeirinha-pattern);
+  background-repeat: repeat-x;
+}
+
+/* Botões estilo festa junina */
+.btn-junino {
+  background: var(--accent-orange);
+  color: white;
+  border: 2px dashed var(--accent-red);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: bold;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+}
+
+.btn-junino:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(0,0,0,0.1);
 }
